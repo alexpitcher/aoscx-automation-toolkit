@@ -12,10 +12,12 @@ from datetime import datetime
 from typing import Dict, List, Tuple, Any
 import time
 
+from config.settings import Config
+
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 class SwitchDiagnostics:
-    def __init__(self, switch_ip: str, username: str = "admin", password: str = "REMOVED"):
+    def __init__(self, switch_ip: str, username: str = Config.SWITCH_USER, password: str = Config.SWITCH_PASSWORD):
         self.switch_ip = switch_ip
         self.username = username
         self.password = password
@@ -512,7 +514,7 @@ class SwitchDiagnostics:
             print("   • No working combinations found!")
 
 
-def run_diagnostics(switch_ip: str = "10.201.1.203", username: str = "admin", password: str = "REMOVED") -> Dict[str, Any]:
+def run_diagnostics(switch_ip: str = "10.201.1.203", username: str = Config.SWITCH_USER, password: str = Config.SWITCH_PASSWORD) -> Dict[str, Any]:
     """Run full diagnostics and return results."""
     diagnostics = SwitchDiagnostics(switch_ip, username, password)
     results = diagnostics.run_full_diagnostics()

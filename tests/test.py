@@ -3,6 +3,7 @@
 Debug script to test different API version endpoints
 Run this to figure out which auth endpoints actually work
 """
+import os
 import requests
 import urllib3
 
@@ -13,8 +14,8 @@ def test_auth_endpoints():
     """Test different authentication endpoints to find what works"""
     
     switch_ip = "10.202.0.37"  # Your failing switch
-    username = "admin"
-    password = "REMOVED"
+    username = os.getenv("SWITCH_USER", "admin")
+    password = os.getenv("SWITCH_PASSWORD", "")
     
     # Different API versions to test
     api_versions = [

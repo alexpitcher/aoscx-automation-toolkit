@@ -6,6 +6,7 @@ Test the fixed DirectRestManager implementation against 10.201.1.203
 import sys
 sys.path.append('.')
 
+from config.settings import Config
 from core.direct_rest_manager import direct_rest_manager
 import logging
 
@@ -24,7 +25,7 @@ def test_fixed_implementation():
     # Test 1: Connection test
     print("\n1. Testing connection...")
     try:
-        result = direct_rest_manager.test_connection_with_credentials(switch_ip, "admin", "REMOVED")
+        result = direct_rest_manager.test_connection_with_credentials(switch_ip, Config.SWITCH_USER, Config.SWITCH_PASSWORD)
         print(f"   Status: {result['status']}")
         print(f"   Firmware: {result.get('firmware_version', 'N/A')}")
         print(f"   Model: {result.get('model', 'N/A')}")

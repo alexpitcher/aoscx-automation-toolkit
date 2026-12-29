@@ -643,7 +643,7 @@ def add_direct_switch(data):
                 logger.info(f"User credentials failed, trying default credentials for {ip_address}")
             
             default_credentials = [
-                ('admin', 'REMOVED'),  # Our confirmed working password
+                (Config.SWITCH_USER, Config.SWITCH_PASSWORD),  # From the environment or .env
                 ('admin', 'admin'),
                 ('admin', ''),
                 ('admin', None)
@@ -651,17 +651,17 @@ def add_direct_switch(data):
             
             for try_username, try_password in default_credentials:
                 try:
-                    logger.info(f"Trying default credential {try_username}/{try_password or '(blank)'} for {ip_address}")
+                    logger.info(f"Trying default credential {try_username} for {ip_address}")
                     result = direct_rest_manager.test_connection_with_credentials(ip_address, try_username, try_password)
                     logger.info(f"Default credential test result for {ip_address}: status={result.get('status')}")
                     if result.get('status') == 'online':
                         success = True
-                        credentials_used = f"default:{try_username}/{try_password if try_password else '(blank)'}"
+                        credentials_used = f"default:{try_username}"
                         # Store working credentials
                         inventory.store_credentials(ip_address, try_username, try_password)
                         break
                 except Exception as e:
-                    logger.info(f"Default credential {try_username}/{try_password or '(blank)'} failed for {ip_address}: {e}")
+                    logger.info(f"Default credential {try_username} failed for {ip_address}: {e}")
                     continue
         
         if not success:
@@ -1904,7 +1904,7 @@ def edit_interface(switch_ip: str, interface_name: str):
 def run_switch_diagnostics(switch_ip: str):
     """Run comprehensive diagnostics on a specific switch."""
     try:
-        results = run_diagnostics(switch_ip, username="admin", password="REMOVED")
+        results = run_diagnostics(switch_ip, username=Config.SWITCH_USER, password=Config.SWITCH_PASSWORD)
         return jsonify(results)
     except Exception as e:
         logger.error(f"Error running diagnostics on {switch_ip}: {e}")
