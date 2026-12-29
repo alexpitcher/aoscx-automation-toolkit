@@ -1672,7 +1672,7 @@ class MobileDashboard {
                 e.preventDefault();
                 
                 const vlanId = document.getElementById('vlan-id-value').value;
-                const vlanName = document.getElementById('vlan-name').value.trim();
+                const vlanName = document.getElementById('vlan-edit-name').value.trim();
                 const vlanDescription = document.getElementById('vlan-description').value.trim();
                 const adminState = document.getElementById('vlan-admin-state').value;
                 
@@ -2414,7 +2414,7 @@ class MobileDashboard {
         
         // Clear form for adding new VLAN
         document.getElementById('vlan-id-value').value = '';
-        document.getElementById('vlan-name').value = '';
+        document.getElementById('vlan-edit-name').value = '';
         document.getElementById('vlan-description').value = '';
         document.getElementById('vlan-admin-state').value = 'up';
         
@@ -2477,7 +2477,7 @@ class MobileDashboard {
         // Populate the modal fields
         document.getElementById('vlan-id-display').value = `VLAN ${vlanId}`;
         document.getElementById('vlan-id-value').value = vlanId;
-        document.getElementById('vlan-name').value = currentVlan.name;
+        document.getElementById('vlan-edit-name').value = currentVlan.name;
         document.getElementById('vlan-description').value = currentVlan.description;
         document.getElementById('vlan-admin-state').value = currentVlan.admin_state;
         
@@ -2501,7 +2501,7 @@ class MobileDashboard {
             
             // Focus first field after animation
             setTimeout(() => {
-                const nameInput = document.getElementById('vlan-name');
+                const nameInput = document.getElementById('vlan-edit-name');
                 if (nameInput) {
                     nameInput.focus();
                     nameInput.select();

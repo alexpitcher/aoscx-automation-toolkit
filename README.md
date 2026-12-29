@@ -2,6 +2,19 @@
 
 CXEdit is a mobile‑first AOS‑CX automation dashboard built on Flask with a simple responsive UI for viewing switch status and managing VLANs and interfaces. The app defaults to the mobile UI and includes a minimal desktop view when explicitly requested.
 
+## Screenshots
+
+The real app, managing two example switches with made-up data (CXEdit v1.1).
+
+<img src="docs/screenshots/phone-overview.png" width="260" alt="Overview of one switch: model, port count, PoE and power supply"> <img src="docs/screenshots/phone-edit-interface.png" width="260" alt="Editing the description of interface 1/1/5"> <img src="docs/screenshots/phone-edit-vlan.png" width="260" alt="Renaming VLAN 30">
+
+*On a phone: one switch's overview, changing an interface's description, and renaming a VLAN.*
+
+![Desktop view with two switches and the VLAN list of one of them](docs/screenshots/desktop.png)
+*Desktop view (`/?desktop=true`): the switch inventory and one switch's VLANs.*
+
+[screenshots.yml](.github/workflows/screenshots.yml) takes them. The switches are [example_switch.py](scripts/screenshots/example_switch.py), a small stand-in that answers the AOS-CX REST calls CXEdit makes, so you can also try the app without hardware.
+
 ## Quick Start
 
 - Prereqs
