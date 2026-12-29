@@ -18,7 +18,7 @@ from core.exceptions import (
     VLANOperationError, UnknownSwitchError, SwitchConnectionError
 )
 from core.api_logger import api_logger
-from core.cache import get_cached_or_fetch, interface_cache, vlan_cache, invalidate_switch_cache
+from core.cache import get_cached_or_fetch, interface_cache, switch_cache, vlan_cache, invalidate_switch_cache
 
 # Capability cache for switch-specific features
 capability_cache = {}
